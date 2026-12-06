@@ -21,16 +21,14 @@ End-to-end training and inference pipelines for **Indian Car License Plate Detec
 
 ## 📊 Dataset & Google Drive Source
 
-- **Dataset Link**: [Google Drive Dataset Folder](https://drive.google.com/drive/folders/1Io0e176mbHeop_9zxe5XHHMzKfGQx03v?usp=drive_link)
+- **Dataset Zip Link**: [Google Drive `Dataset.zip`](https://drive.google.com/file/d/1QAK8ehLST3aTlf8qh80pAnlf7Zf64kDf/view?usp=drive_link)
 - **Raw Contents**: `1,044` vehicle images (`.jpg`, `.jpeg`, `.png`) and `1,043` Pascal VOC `.xml` files containing license plate bounding boxes (`xmin, ymin, xmax, ymax`) and ground-truth text labels.
 - **Data Cleaning & Deduplication**:
   - Removed `MH5.xml` (missing image file) and non-plate metadata labels (`'Devanagri'`, `'blur'`).
   - Deduplicated identical images via MD5 hashing to prevent train/validation leakage, yielding **993 clean unique license plates**.
 - **Split & Format**: Deterministic **80% training (`794` plates) / 20% validation (`199` plates)** exported in PaddleOCR text recognition format (`image_path\tlabel`).
 
-> **Google Colab Dataset Note (>50 Files)**: Both notebooks automatically check for `./Dataset` locally and, if missing, download from the Google Drive link above. Because Google Drive restricts anonymous `gdown --folder` downloads on unzipped public folders to 50 files, either:
-> 1. Upload `Dataset.zip` inside the shared Drive folder (both notebooks auto-extract `.zip` archives), **or**
-> 2. Click **Add shortcut to Drive** on the shared folder — the notebooks automatically fall back to `google.colab.drive.mount('/content/drive')` if fewer than 100 XMLs are fetched via `gdown`.
+> **Automatic Colab Download**: If `./Dataset` is not present locally, both notebooks automatically download and extract `Dataset.zip` from the public Google Drive link above using `gdown` (no manual Drive mounting required).
 
 ---
 
